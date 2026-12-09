@@ -66,6 +66,16 @@ public class Main {
         coffeeOrder.execute();
         teaOrder.execute();
 
+        DrinkOrder mobileOrder = new DrinkOrder();
+        mobileOrder.add(new Coffee());
+        mobileOrder.add(new Tea());
+        Command mobileOrderCommand = new OrderCommand(
+                order,
+                "New mobile app order created"
+        );
+        mobileOrderCommand.execute();
+        mobileOrder.prepare();
+
         Checkout checkout = new Checkout(new CreditCardPayment());
         Command payByCard = new PaymentCommand(
                 payment,
