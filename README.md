@@ -1,6 +1,6 @@
 # SmartCafe – NTI/ANV
 
-Semestrální projekt pro předmět **Architektonické a návrhové vzory (NTI/ANV)**. Projekt demonstruje návrhové vzory Singleton, Factory, Builder, Decorator, Observer, Strategy a Command na jednoduchém příkladu kavárny.
+Semestrální projekt pro předmět **Architektonické a návrhové vzory (NTI/ANV)**. Projekt demonstruje návrhové vzory Singleton, Factory, Builder, Decorator, Observer, Strategy, Command a State na jednoduchém příkladu kavárny.
 
 ## Použité technologie
 
@@ -39,6 +39,10 @@ Dekorátory obalují `CustomDrink` a přidávají k jeho popisu způsob servíro
 
 `Command` definuje jednotné rozhraní `execute()`. `OrderCommand` při spuštění oznamuje text objednávky přes `OrderSubject`, zatímco `PaymentCommand` zpožděně provede platbu přes aktuálně nastavenou strategii a výsledek předá pozorovatelům. Chování obou příkazů ověřuje `CommandTest`.
 
+### State – `CafeTable`
+
+`CafeTable` mění chování podle stavů dostupný, rezervovaný a obsazený. Dostupný stůl lze rezervovat nebo přímo obsadit; rezervace vyprší po 10 minutách a obsazení po 2 hodinách. Vypršení se vyhodnotí při další operaci nebo dotazu na stav. Přechody ověřuje `CafeTableTest`.
+
 ## Struktura projektu
 
 ```text
@@ -48,6 +52,7 @@ ANV/
     ├── SmartCafe.iml
     ├── src/
     │   ├── CafeConfig.java
+    │   ├── CafeTable.java
     │   ├── CashPayment.java
     │   ├── Checkout.java
     │   ├── Coffee.java
@@ -66,10 +71,12 @@ ANV/
     │   ├── PaymentCommand.java
     │   ├── PaymentStrategy.java
     │   ├── QRCodePayment.java
+    │   ├── TableState.java
     │   ├── Tea.java
     │   └── ToGoDecorator.java
     └── test/
         ├── CafeConfigTest.java
+        ├── CafeTableTest.java
         ├── CommandTest.java
         ├── CustomDrinkTest.java
         ├── DrinkDecoratorTest.java

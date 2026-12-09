@@ -1,3 +1,5 @@
+import java.time.LocalTime;
+
 public class Main {
     public static void main(String[] args) {
         EmployeeObserver waiter = new EmployeeObserver("Waiter");
@@ -8,6 +10,35 @@ public class Main {
 
         OrderSubject payment = new OrderSubject();
         payment.addObserver(waiter);
+
+        CafeTable table1 = new CafeTable();
+
+        // Rezervace stolu v 10:00
+        table1.reserve(LocalTime.of(10, 0));
+
+        // Po pěti minutách je stůl stále rezervovaný
+        System.out.println(table1.getStatus(LocalTime.of(10, 5)));
+        // RESERVED
+
+        // Po deseti minutách rezervace vyprší
+        System.out.println(table1.getStatus(LocalTime.of(10, 10)));
+        // AVAILABLE
+
+        // Obsazení stolu ve 12:00
+        table1.occupy(LocalTime.of(12, 0));
+
+        // Po hodině a půl je stůl stále obsazený
+        System.out.println(table1.getStatus(LocalTime.of(13, 30)));
+        // OCCUPIED
+
+        // Po dvou hodinách se stůl automaticky uvolní
+        System.out.println(table1.getStatus(LocalTime.of(14, 0)));
+        // AVAILABLE
+
+        // Obsazení s využitím aktuálního systémového času
+        table1.occupy();
+        System.out.println(table1.getStatus());
+        // OCCUPIED
 
         CustomDrink coffee = new CustomDrink.Builder("coffee")
                 .milk()
