@@ -1,6 +1,6 @@
 # SmartCafe – NTI/ANV
 
-Semestrální projekt pro předmět **Architektonické a návrhové vzory (NTI/ANV)**. Projekt demonstruje návrhové vzory Singleton, Factory, Builder, Decorator, Observer, Strategy, Command a State na jednoduchém příkladu kavárny.
+Semestrální projekt pro předmět **Architektonické a návrhové vzory (NTI/ANV)**. Projekt demonstruje návrhové vzory Singleton, Factory, Builder, Decorator, Observer, Strategy, Command, State, Template Method a Composite na jednoduchém příkladu kavárny.
 
 ## Použité technologie
 
@@ -22,6 +22,14 @@ Semestrální projekt pro předmět **Architektonické a návrhové vzory (NTI/A
 ### Builder – `CustomDrink`
 
 `CustomDrink.Builder` sestavuje vlastní nápoj z podporovaného základu (`tea` nebo `coffee`) a volitelných přísad `milk()`, `sugar()` a `caramel()`. Nepodporovaný základ skončí při vytvoření textového popisu nápoje výjimkou z `DrinkFactory`. Nepodporované přísady, například `pancake()`, nejsou metodami builderu, a proto je nelze použít v Java kódu. Vzor demonstruje `Main` a ověřuje `CustomDrinkTest`.
+
+### Template Method – `DrinkTemplate`
+
+`DrinkTemplate` definuje neměnný postup přípravy nápoje: vaření vody, přípravu nápoje a nalití. `Coffee` a `Tea` dodávají vlastní krok `brew()`. Pořadí přípravy a konkrétní kroky ověřuje `DrinkPatternTest`.
+
+### Composite – `PreparableDrink` a `DrinkOrder`
+
+Jednotlivý nápoj i objednávka implementují `PreparableDrink`. `DrinkOrder` může obsahovat nápoje i další objednávky a při přípravě deleguje na všechny své položky v pořadí vložení. Přidávání, odebírání i vnořené objednávky ověřuje `DrinkPatternTest`.
 
 ### Decorator – `CustomDrinkDecorator`, `ToGoDecorator` a `OwnMugDecorator`
 
@@ -62,6 +70,8 @@ ANV/
     │   ├── CustomDrinkDecorator.java
     │   ├── Drink.java
     │   ├── DrinkFactory.java
+    │   ├── DrinkOrder.java
+    │   ├── DrinkTemplate.java
     │   ├── EmployeeObserver.java
     │   ├── Main.java
     │   ├── Observer.java
@@ -70,6 +80,7 @@ ANV/
     │   ├── OwnMugDecorator.java
     │   ├── PaymentCommand.java
     │   ├── PaymentStrategy.java
+    │   ├── PreparableDrink.java
     │   ├── QRCodePayment.java
     │   ├── TableState.java
     │   ├── Tea.java
@@ -81,6 +92,7 @@ ANV/
         ├── CustomDrinkTest.java
         ├── DrinkDecoratorTest.java
         ├── DrinkFactoryTest.java
+        ├── DrinkPatternTest.java
         ├── ObserverTest.java
         └── PaymentStrategyTest.java
 ```
